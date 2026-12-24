@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A300 fuel and wing bending</title>
+<meta name="claude:search" content="Study datacard on A300-600 fuel tank limits and wing bending. Move sliders for zero fuel weight and tank quantities and see when center tank fuel counts against MZFW. Includes a worked example, take-off and landing limits, imbalance tables and manual references. Blue page with a front view aircraft drawing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a33);--ink:light-dark(#0d1b33,#eef3ff);--sky:light-dark(#1450b8,#123a80);--sky2:light-dark(#0f3f94,#0c2a5f);--fuel:#ffb21a;--bad:light-dark(#c4161c,#ff8a80);--ok:light-dark(#1450b8,#9cc2ff);--line:light-dark(#c9d3e6,#2c4470);--soft:light-dark(#eef3fd,#12264a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 B612,Verdana,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(23px,3vw,31px);margin-bottom:16px}h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+header{background:var(--sky);color:#fff}header p{margin-top:14px;font-size:17px}
+svg{display:block;width:100%;height:auto;margin-top:8px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:16px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+button{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border:1.5px solid #fff;border-radius:6px;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#0f3f94}
+:focus-visible{outline:3px solid var(--fuel);outline-offset:2px}
+label{display:flex;justify-content:space-between;gap:12px;font-size:15px}label b{white-space:nowrap}
+input{width:100%;height:44px;margin:0;accent-color:var(--fuel);cursor:pointer}
+.v{background:var(--sky2);border-radius:8px;padding:20px}
+.v strong{display:block;font-size:22px;line-height:1.2;margin-bottom:8px}
+.v p{font-size:15px;margin:0 0 10px}
+.v.no{background:#a81016}
+.bar{position:relative;height:30px;background:#ffffff2b;border-radius:4px;overflow:hidden;display:flex;margin:14px 0 4px}
+.bar i{display:block;height:100%}.bar u{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+.sm{font-size:13.5px}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:68ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.key{background:var(--fuel);color:#1a1200}
+.key .f{font-size:clamp(24px,4.4vw,44px);font-weight:700;line-height:1.15;margin:0 0 14px;max-width:none}
+.rule{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.rule b{font-size:20px;line-height:1.25}.rule p{margin:0}
+.src{font-size:13px;opacity:.8}
+.soft{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--ok);font-weight:700}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}
+@media(max-width:760px){.tool,.two{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+</style></head><body>
+<header><div class="in">
+<h1>Center tank fuel loads the wing like payload</h1>
+<p>Wing fuel holds the wing down against the lift. Center tank fuel does not. So if the wing tanks are not full, center fuel counts towards MZFW.</p>
+<svg id="pic" role="img" aria-label="Front view of the aircraft: lift pushes the wings up, fuselage and center tank weight pull the middle down, wing fuel holds the wings down"></svg>
+<p class="sm" style="margin-top:4px">Bending is exaggerated and only shows the tendency.</p>
+<div class="pre" id="pre"></div>
+<div class="tool"><div>
+<label for="zfw">Zero fuel weight <b id="o-zfw"></b></label><input type="range" id="zfw" min="198500" max="286600" step="100">
+<label for="outr">Each outer tank <b id="o-outr"></b></label><input type="range" id="outr" min="0" max="8165" step="5">
+<label for="inr">Each inner tank <b id="o-inr"></b></label><input type="range" id="inr" min="0" max="30988" step="1">
+<label for="ctr">Center tank <b id="o-ctr"></b></label><input type="range" id="ctr" min="0" max="31041" step="1">
+</div><div class="v" id="v" aria-live="polite"></div></div>
+<p class="sm">Study aid, not for dispatch. Left and right are assumed equal, the trim tank empty, density 6.68 lb/US gal. It does not check MTOW, CG or imbalance.</p>
+</div></header>
+
+<section class="key"><div class="in">
+<p class="f">Wing tanks not full and fuel in CTR:<br>ZFW + CTR fuel ≤ 286,600 lb (MZFW)</p>
+<p>Turned around: maximum center fuel = 286,600 minus ZFW. If both wings are full, this condition does not apply, and center fuel is limited by the other weights, such as MTOW, and by CG.</p>
+<p class="src">OM-B 1.1.13.6.4, p. 1-28 (PDF 78); MZFW p. 1-9 (PDF 59); FCOM LIM-FUEL P 1/4 (PDF 2739, 2741)</p>
+</div></section>
+
+<section><div class="in"><h2>Same fuel, same take-off weight, different answer</h2>
+<p>ZFW 280,000 lb and 50,000 lb of fuel. Both aircraft weigh 330,000 lb.</p>
+<table><thead><tr><th></th><th>Wings first</th><th>Fuel left in center</th></tr></thead><tbody>
+<tr><td>Outer tanks</td><td>2 × 8,165</td><td>2 × 8,165</td></tr>
+<tr><td>Inner tanks</td><td>2 × 16,835</td><td>2 × 11,835</td></tr>
+<tr><td>Center tank</td><td>0</td><td>10,000</td></tr>
+<tr><td>ZFW + center</td><td>280,000</td><td>290,000</td></tr>
+<tr><td>Dispatch</td><td class="good">Allowed</td><td class="bad">Not allowed, 3,400 lb over</td></tr></tbody></table>
+<p style="margin-top:16px">Way out: on the ground, transfer at least 3,400 lb from the center tank to the inner tanks. Then ZFW + center is 286,600 lb. Fuel transfer between main tanks is possible on the ground only.</p>
+<p class="src">Example calculated for this card. Transfer: FCOM DSC-28-10 P 15/34 (PDF 705)</p>
+</div></section>
+
+<section class="soft"><div class="in"><h2>Why the wing cares</h2><div class="two">
+<div><h3>What happens physically</h3><ul>
+<li>Lift acts along the whole wing and bends it upwards.</li>
+<li>The weight of fuselage, cargo and center fuel sits in the middle and pulls down there. The more weight in the middle, the more bending at the wing root.</li>
+<li>Fuel in the wing pulls down right where the lift pushes up. This is called bending relief. The outer tanks help most, because they have the longest lever arm.</li>
+<li>MZFW exists for this reason: it limits the weight that has no relief from wing fuel.</li></ul>
+<p class="src">General aerodynamics. The four manuals do not explain it this way.</p></div>
+<div><h3>What the FCOM says</h3><ul>
+<li>Wing loading and center of gravity require fuel to be used first from the center tank, then from the inner tanks, then from the outer tanks.</li>
+<li>Automatic refuelling works the other way round: outer first, then inner, then center and trim.</li>
+<li>For engine start the center tank feeds for 3 minutes, then the inner tanks. After take-off, at slat retraction, the center tank feeds again.</li></ul>
+<p class="src">FCOM DSC-28-10 P 1/34, 8/34, 14/34 (PDF 691, 698, 704)</p></div></div>
+<p style="margin-top:16px">With automatic refuelling the wings fill first, so the condition normally looks after itself. Watch out after manual refuelling, or when fuel from the previous flight is still in the center tank.</p>
+</div></section>
+
+<section><div class="in"><h2>The other tank limits</h2>
+<div class="rule"><b>Outer tanks full</b><div><p>If there is fuel in the inner tanks at take-off, both outer tanks must be full, meaning 7,800 lb or more each. If the ramp fuel does not need full outers, the inners should be empty.</p><p class="src">FCOM PER-LOD-50 P 6/8 (PDF 2836); OM-B p. 2-41 (PDF 127)</p></div></div>
+<div class="rule"><b>1,984 lb each</b><div><p>Minimum in each outer tank for take-off when the inner and center tanks are empty.</p><p class="src">OM-B 1.1.13.6.8, p. 1-30 (PDF 80)</p></div></div>
+<div class="rule"><b>Never empty</b><div><p>Operation with an outer tank empty is not allowed.</p><p class="src">OM-B 1.1.13.6.7, p. 1-30 (PDF 80)</p></div></div>
+<div class="rule"><b>Not on center</b><div><p>Take-off on the center tank is prohibited.</p><p class="src">OM-B 1.1.13.6.8, p. 1-30 (PDF 80)</p></div></div>
+<div class="rule"><b>4,400 lb trim</b><div><p>Maximum in the trim tank for landing, except under abnormal conditions. If you land with more, make an ATL entry.</p><p class="src">OM-B 1.1.13.6.9, p. 1-30 (PDF 80); p. 6-16 (PDF 880)</p></div></div>
+</div></section>
+
+<section class="soft"><div class="in"><h2>Left and right: maximum imbalance</h2>
+<p>This is a separate limit. It protects handling and climb performance with one engine out, and it limits the load on the main gear and structure. Landing limits are lower and apply from top of descent.</p>
+<table><thead><tr><th>Heavier tank</th><th>Take-off and flight</th><th>Landing</th></tr></thead><tbody>
+<tr><td>Inner full, 30,988 lb</td><td>3,857 lb</td><td>2,645 lb</td></tr>
+<tr><td>Inner half, 15,494 lb</td><td>4,629 lb</td><td>3,306 lb</td></tr>
+<tr><td>Inner low: no limit below</td><td>5,731 lb</td><td>4,408 lb</td></tr>
+<tr><td>Outer</td><td>1,984 lb</td><td>1,433 lb</td></tr></tbody></table>
+<p class="src" style="margin-top:10px">OM-B 1.1.13.6.5, p. 1-28/1-29 (PDF 78, 79). Linear between the values. Inner values assume balanced outers, and the other way round.</p>
+<details><summary>Cargo loaded off-center: stricter values</summary>
+<p>If the payload imbalance is above 2 in and up to 3.2 in, the FCOM uses lower limits. Above 3.2 in the aircraft must be loaded again.</p>
+<table><thead><tr><th>Heavier tank</th><th>Take-off to T/D</th><th>From descent</th></tr></thead><tbody>
+<tr><td>Inner full, about 31,000 lb</td><td>2,600 lb</td><td>1,800 lb</td></tr>
+<tr><td>Inner half, about 15,500 lb</td><td>3,300 lb</td><td>2,400 lb</td></tr>
+<tr><td>Inner low</td><td>4,400 lb at 4,400 lb</td><td>3,300 lb at 3,300 lb</td></tr>
+<tr><td>Outer</td><td>1,400 lb</td><td>900 lb</td></tr></tbody></table>
+<p class="src" style="margin-top:10px">FCOM PER-LOD-50 P 1/8, 5/8, 6/8 (PDF 2831, 2835, 2836)</p></details>
+</div></section>
+
+<section><div class="in"><h2>If you are asked</h2>
+<details open><summary>When does center fuel count towards MZFW?</summary><p>When there is fuel in the center tank and the wing tanks are not full. Then ZFW plus center fuel must not exceed 286,600 lb.</p></details>
+<details open><summary>ZFW is 286,600 lb. How much center fuel is allowed?</summary><p>None, unless the wing tanks are full.</p></details>
+<details open><summary>ZFW is 270,000 lb and the wings are not full. How much?</summary><p>16,600 lb.</p></details>
+<details open><summary>Why is the center tank used first in flight?</summary><p>To keep the weight in the wings as long as possible, and because of the center of gravity.</p></details>
+<p class="src" style="margin-top:20px">Editions used: OM-B REV 13, FCOM 11 MAR 26. The OM-B does not give a pound value for “wing tanks full”; the tool uses 7,800 lb per outer (FCOM) and the rated inner capacity of 30,988 lb. How to treat center fuel that is unusable is not covered in this limit, so check the MEL. The current manual always wins.</p>
+</div></section>
+<script>{
+const $=i=>document.getElementById(i),ids=['zfw','outr','inr','ctr'],n=x=>Math.round(x).toLocaleString('en-US'),MZ=286600;
+const P=[['Fuel left in center',280000,8165,11835,10000],['Wings first',280000,8165,16835,0],['Wings full, center used',280000,8165,30988,10000],['Heavy ZFW',286600,8165,20000,2000],['Lighter ZFW',255000,8165,11835,10000]];
+let s=P[0].slice(1);
+$('pre').innerHTML=P.map((p,i)=>`<button type="button" id="p${i}">${p[0]}</button>`).join('');
+P.forEach((p,i)=>$('p'+i).onclick=()=>{s=p.slice(1);put()});
+ids.forEach((k,i)=>$(k).oninput=()=>{s[i]=+$(k).value;save();draw()});
+function put(){ids.forEach((k,i)=>$(k).value=s[i]);save();draw()}
+function save(){window.claude?.hot?.snapshot?.(()=>({s}))}
+function draw(){
+ const [z,o,i,c]=s,full=o>=7800&&i>=30988,sum=z+c,over=!full&&c>0&&sum>MZ;
+ ids.forEach((k,j)=>$('o-'+k).textContent=n(s[j])+' lb');
+ P.forEach((p,j)=>$('p'+j).setAttribute('aria-pressed',p.slice(1).every((x,k)=>x===s[k])));
+ const w=[];
+ if(o===0)w.push('Outer tanks empty: operation is not allowed.');
+ else if(i===0&&c===0&&o<1984)w.push('Inner and center empty: each outer needs at least 1,984 lb for take-off.');
+ if(i>0&&o<7800)w.push('Fuel in the inner tanks: both outers must be full for take-off (7,800 lb or more).');
+ const note=i===0&&c>0?'Inner tanks empty with fuel in center: remember that take-off on the center tank is prohibited.':'';
+ const bad=over||w.length,lo=180000,hi=320000,x=v=>(v-lo)/(hi-lo)*100;
+ const head=over?`Not allowed: ${n(sum-MZ)} lb over`:w.length?'Not allowed for take-off':full?'Wings full: condition does not apply':c===0?'Center empty: only ZFW counts':`Allowed: ${n(MZ-sum)} lb margin`;
+ const txt=over?`The wings are not full, so center fuel counts. Maximum center fuel at this ZFW is ${n(MZ-z)} lb.`:full?'Center fuel is not added to ZFW. Check MTOW and CG as usual.':`Maximum center fuel at this ZFW with wings not full: ${n(MZ-z)} lb.`;
+ $('v').className='v'+(bad?' no':'');
+ $('v').innerHTML=`<strong>${head}</strong><p>${txt}</p>${w.concat(note||[]).map(t=>`<p>${t}</p>`).join('')}<div class="bar"><i style="width:${x(z)}%;background:#cfdcf5"></i><i style="width:${c/(hi-lo)*100}%;background:#ffb21a"></i><u style="left:${x(MZ)}%"></u></div><p>ZFW ${n(z)} + center ${n(c)} = <b>${n(sum)} lb</b>. White mark: MZFW 286,600.</p><p style="margin:0">Fuel on board ${n(2*o+2*i+c)} lb, ramp weight ${n(z+2*o+2*i+c)} lb</p>`;
+ pic(z,o,i,c)}
+function pic(z,o,i,c){
+ const W=$('pic').clientWidth||700,H=Math.max(250,Math.min(400,W*.42)),cx=W/2,S=W*.47,cy=H*.6,r=Math.max(27,W*.058);
+ $('pic').setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const load=(z+c-198500)/(286600+31041-198500),rel=(o/8165*.6+i/30988*.4),d=H*(.05+.2*Math.max(0,load*1.1-rel*.45+.25));
+ const y=t=>cy+r*.45-H*.05*t-d*t*t,th=t=>Math.max(6,H*.085*(1-t*.8));
+ const poly=(a,b,f,side)=>{const u=[],l=[];for(let k=0;k<=12;k++){const t=a+(b-a)*k/12,X=cx+side*S*t,bot=y(t);u.push(`${X},${bot-th(t)*f}`);l.unshift(`${X},${bot}`)}return u.concat(l).join(' ')};
+ const arr=(X,a,b,col,wd)=>{const g=b>a?-1:1,h=wd*2.2;return `<path d="M${X} ${a}V${b+g*h}" stroke="${col}" stroke-width="${wd}"/><path d="M${X-h} ${b+g*h}h${2*h}L${X} ${b}Z" fill="${col}"/>`};
+ let g='';
+ g+=`<path d="M${cx-3} ${cy-r}L${cx-2} ${cy-r-H*.3}h4L${cx+3} ${cy-r}Z" fill="#cfdcf5"/>`;
+ for(const q of[-1,1]){
+  g+=`<polygon points="${poly(0,1,1,q)}" fill="#eaf0fb"/>`;
+  for(const [a,b,v,m] of[[.16,.6,i,30988],[.64,.93,o,8165]]){
+   const p=.16;g+=`<polygon points="${poly(a,b,1,q)}" fill="#8fa9d6"/><polygon points="${poly(a,b,v/m,q)}" fill="#ffb21a"/>`;
+   const t=m>9000?.48:.785,X=cx+q*S*t;if(v>0)g+=arr(X,y(t)+4,y(t)+10+34*v/m*(m>9000?1:.7),'#ffb21a',4)}
+  const e=.33,ex=cx+q*S*e,ey=y(e)+r*.42,er=r*.36;
+  g+=`<circle cx="${ex}" cy="${ey}" r="${er}" fill="#fff"/><circle cx="${ex}" cy="${ey}" r="${er*.74}" fill="#0b2350"/><circle cx="${ex}" cy="${ey}" r="${er*.2}" fill="#cfdcf5"/>`;
+  for(const t of[.24,.42,.6,.78,.94]){const X=cx+q*S*t,Y=y(t)-th(t)-5;g+=arr(X,Y,Y-H*.2*Math.sqrt(1-t*t*.85),'#ffffffb0',3)}
+ }
+ g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><path d="M${cx-r*.5} ${cy-r*.42}L${cx-r*.36} ${cy-r*.68}H${cx+r*.36}L${cx+r*.5} ${cy-r*.42}Z" fill="#0b2350"/><path d="M${cx} ${cy-r*.68}v${r*.26}" stroke="#fff" stroke-width="2"/>`;
+ const bw=r*1.3,bh=r*.42,by=cy+r*.3;
+ g+=`<rect x="${cx-bw/2}" y="${by}" width="${bw}" height="${bh}" fill="#8fa9d6"/><rect x="${cx-bw/2}" y="${by+bh*(1-c/31041)}" width="${bw}" height="${bh*c/31041}" fill="#ffb21a"/>`;
+ const top=cy+r+3;g+=arr(cx,top,Math.min(H-20,top+14+H*.2*load),'#fff',7);
+ const T=(X,Y,t,a='middle')=>`<text x="${X}" y="${Y}" text-anchor="${a}" fill="#fff" font-size="13" font-family="B612,Verdana,sans-serif">${t}</text>`;
+ g+=T(cx,H-4,'Fuselage, cargo, center fuel');
+ g+=`<text x="${cx}" y="${by-4}" text-anchor="middle" fill="#0b2350" font-size="13" font-weight="700" font-family="B612,Verdana,sans-serif">CTR</text>`;
+ g+=T(cx+S*.47,y(.47)+62,'Inner')+T(cx+S*.8,y(.8)+50,'Outer')+T(cx-S*.47,y(.47)+62,'Inner')+T(cx-S*.8,y(.8)+50,'Outer')+T(cx+S*.6,Math.max(16,y(.6)-th(.6)-H*.2-10),'Lift')+T(cx-S*.6,Math.max(16,y(.6)-th(.6)-H*.2-10),'Lift');
+ $('pic').innerHTML=g}
+const ro=new ResizeObserver(()=>draw());ro.observe($('pic'));
+const go=d=>{if(Array.isArray(d?.s))s=d.s;put()};
+window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data);
+}</script><script>(function(){function r(){try{parent.postMessage({a300fuelHeight:document.documentElement.scrollHeight},location.origin)}catch(e){}}if(parent===window)return;new ResizeObserver(r).observe(document.body);addEventListener('load',r);setTimeout(r,120);setTimeout(r,600)})();</script>
+</body></html>

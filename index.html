@@ -76,7 +76,18 @@ footer{height:32px}
 #flt .fb[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
 #flt .io{min-width:38px}
 #flt .ct{color:var(--mut);font-size:.82rem;margin-left:auto}
-@media print{#bar{display:none!important}#flt{display:none!important}.mk{display:none!important}.ch{border:0}body{background:#fff}.sec[data-mk]{box-shadow:none}.sec[data-mk]>summary h3::before{content:attr(data-mksym) " "}}
+/* ---- Farbe je Kapitel ---- */
+#c0{--chc:#c7891b}#c1{--chc:#2f6fd0}#c2{--chc:#0f8f9b}#c3{--chc:#2f9e5a}#c4{--chc:#d9772b}#c5{--chc:#2b86c5}#c6{--chc:#6a5acd}#c7{--chc:#c0458a}#c8{--chc:#d85c45}#c9{--chc:#d6453f}#c10{--chc:#8a5cc0}#c11{--chc:#cf9a1f}
+.ch{--chc:var(--acc);--cht:var(--chc)}
+@media(prefers-color-scheme:dark){.ch{--cht:color-mix(in srgb,var(--chc) 60%,#fff)}}
+.ch{border-left:4px solid var(--cht)}
+.ch>summary .n{background:color-mix(in srgb,var(--chc) 16%,var(--card));color:var(--cht)}
+.ch>summary h2{color:var(--cht)}
+.ch .b h4{color:var(--cht)}
+.ch .sec>summary::after{color:var(--cht)}
+iframe.embed{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:520px;margin:6px 0 2px}
+.embed-note{color:var(--mut);font-size:.85rem;margin:4px 0 10px}
+@media print{#bar{display:none!important}#flt{display:none!important}.mk{display:none!important}.ch{border:0}body{background:#fff}.sec[data-mk]{box-shadow:none}.sec[data-mk]>summary h3::before{content:attr(data-mksym) " "}iframe.embed{min-height:0;height:900px}}
 </style>
 </head>
 <body>
@@ -8528,6 +8539,39 @@ footer{height:32px}
 </tbody>
 </table></div></div></details>
 </div></details>
+<details class="ch" id="c11"><summary><span class="n" aria-hidden="true">&#9981;</span><span><h2>Fuel and Wing Bending</h2><span class="d">Center tank vs MZFW, interactive tool, tank limits, imbalance</span></span></summary><div class="cb">
+<details class="sec" id="c11-1"><summary><h3>Center tank fuel and MZFW (interactive)</h3></summary><div class="b">
+<p>Wing fuel holds the wing down against the lift; center tank fuel does not. So when the wing tanks are <strong>not</strong> full and there is fuel in the center tank: <strong>ZFW + center fuel &le; 286,600 lb (MZFW)</strong>. Maximum center fuel = 286,600 &minus; ZFW. If both wings are full, this condition does not apply (center fuel is then limited by MTOW and CG).</p>
+<p class="src">Source: OM-B 1.1.13.6.4 S. 1-28 (PDF 78); MZFW S. 1-9 (PDF 59); FCOM LIM-FUEL P 1/4 (PDF 2739/2741)</p>
+<p>Move the sliders to test it &ndash; works on the phone too (zero fuel weight and tank quantities):</p>
+<iframe id="fuelframe" class="embed" src="fuel-wing-bending.html" title="A300 Fuel and Wing Bending &ndash; interactive datacard" loading="lazy"></iframe>
+<p class="embed-note">The card also holds a worked example, the physics, the other tank limits, the imbalance tables and the typical questions. It opens on its own at <code>/fuel-wing-bending.html</code>.</p>
+</div></details>
+<details class="sec" id="c11-2"><summary><h3>Tank limits and imbalance (quick reference)</h3></summary><div class="b">
+<h4 id="c11-s1">Other tank limits</h4>
+<div class="tw"><table>
+<thead><tr><th>Limit</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Outer tanks full</td><td>If there is fuel in the inner tanks at take-off, both outer tanks must be full (7,800 lb or more each). FCOM PER-LOD-50 P 6/8 (PDF 2836); OM-B S. 2-41 (PDF 127)</td></tr>
+<tr><td>1,984 lb each</td><td>Minimum in each outer tank for take-off when inner and center tanks are empty. OM-B 1.1.13.6.8 S. 1-30 (PDF 80)</td></tr>
+<tr><td>Never empty</td><td>Operation with an outer tank empty is not allowed. OM-B 1.1.13.6.7 S. 1-30 (PDF 80)</td></tr>
+<tr><td>Not on center</td><td>Take-off on the center tank is prohibited. OM-B 1.1.13.6.8 S. 1-30 (PDF 80)</td></tr>
+<tr><td>4,400 lb trim</td><td>Maximum in the trim tank for landing, except abnormal. More &rarr; ATL entry. OM-B 1.1.13.6.9 S. 1-30 (PDF 80); S. 6-16 (PDF 880)</td></tr>
+</tbody>
+</table></div>
+<h4 id="c11-s2">Maximum imbalance (heavier side, lb)</h4>
+<div class="tw"><table>
+<thead><tr><th>Heavier tank</th><th>Take-off &amp; flight</th><th>Landing</th></tr></thead>
+<tbody>
+<tr><td>Inner full (30,988 lb)</td><td>3,857</td><td>2,645</td></tr>
+<tr><td>Inner half (15,494 lb)</td><td>4,629</td><td>3,306</td></tr>
+<tr><td>Inner low (no limit below)</td><td>5,731</td><td>4,408</td></tr>
+<tr><td>Outer</td><td>1,984</td><td>1,433</td></tr>
+</tbody>
+</table></div>
+<p class="src">Source: OM-B 1.1.13.6.5 S. 1-28/1-29 (PDF 78/79). Linear between the values. Stricter values apply with off-centre cargo load (FCOM PER-LOD-50) &ndash; see the interactive card.</p>
+</div></details>
+</div></details>
 </main>
 <footer></footer>
 <div id="pal" role="menu" aria-label="Markierung setzen">
@@ -8637,6 +8681,13 @@ $('impf').addEventListener('change',function(e){
 });
 
 addEventListener('beforeprint',function(){secs.concat(chs).forEach(function(x){x.open=true})});
+
+/* ---- eingebettete Fuel-Karte: Hoehe automatisch ---- */
+addEventListener('message',function(e){
+  var h=e&&e.data&&e.data.a300fuelHeight;
+  if(typeof h==='number'&&h>0){var f=$('fuelframe');if(f)f.style.height=(h+4)+'px'}
+});
+
 counts();
 })();
 </script>

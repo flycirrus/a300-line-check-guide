@@ -13,7 +13,12 @@ Online per Vercel (siehe unten).
 
 ## Funktionen
 
-- **11 Kapitel** von Flugvorbereitung bis Emergency Procedures, aufklappbar.
+- **12 Kapitel** von Flugvorbereitung bis Emergency Procedures, jedes in eigener
+  Farbe, aufklappbar.
+- **Interaktive Fuel-/Wing-Bending-Karte** (Kapitel „Fuel and Wing Bending"):
+  Schieberegler für Zero Fuel Weight und Tankmengen, mitzeichnende Flugzeug-Grafik,
+  zeigt live, wann Center-Tank-Sprit gegen die MZFW zählt. Funktioniert auch auf
+  dem Handy (Touch). Auch einzeln unter `/fuel-wing-bending.html`.
 - **Suche** mit Treffer-Hervorhebung.
 - **Lern-Marker pro Abschnitt** – auf das Symbol rechts im Abschnittstitel klicken,
   dann wählen:
