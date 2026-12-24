@@ -36,6 +36,17 @@ Online per Vercel (siehe unten).
 - **Drucken / PDF**: beim Drucken klappt alles auf. Fertiges PDF liegt bei
   (`A300 Line Check Guide.pdf`).
 
+## Offline nutzen (PWA)
+
+Die Seite ist eine Progressive Web App und funktioniert nach dem ersten Online-Aufruf
+komplett offline (Service-Worker `sw.js` cached Seiten, PDF, Icons; die Schrift der
+Fuel-Seite wird nach dem ersten Laden mitgecacht).
+
+- **iPhone (Safari):** Teilen-Symbol → „Zum Home-Bildschirm". Danach startet es wie
+  eine App und läuft ohne Netz.
+- **Android (Chrome):** Menü → „App installieren" / „Zum Startbildschirm hinzufügen".
+- Updates ziehen automatisch beim nächsten Online-Start.
+
 ## Bei Vercel verbinden
 
 1. Auf [vercel.com](https://vercel.com) mit GitHub anmelden.
