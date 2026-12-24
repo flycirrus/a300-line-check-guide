@@ -41,7 +41,19 @@ ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:68ch}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .bad{color:var(--bad);font-weight:700}.good{color:var(--ok);font-weight:700}
 details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}
-@media(max-width:760px){.tool,.two{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+@media(max-width:760px){.tool,.two{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:minmax(0,1fr)}table{font-size:13px}
+header,section{padding:14px 16px}
+h1{font-size:21px}
+header>.in>p:not(.sm){font-size:13.5px;margin:6px 0 0}
+svg{margin-top:4px}
+.sm{font-size:11.5px}
+.pre{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:8px;margin:10px 0 2px;padding-bottom:4px}
+.pre button{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:6px 12px}
+.tool{gap:12px 0;margin-top:10px}
+label{font-size:13px}
+input{height:42px}
+.v{padding:14px}.v strong{font-size:18px;margin-bottom:6px}.v p{font-size:13px;margin:0 0 7px}
+.bar{height:22px;margin:10px 0 2px}}
 </style></head><body>
 <header><div class="in">
 <h1>Center tank fuel loads the wing like payload</h1>
@@ -149,7 +161,7 @@ function draw(){
  $('v').innerHTML=`<strong>${head}</strong><p>${txt}</p>${w.concat(note||[]).map(t=>`<p>${t}</p>`).join('')}<div class="bar"><i style="width:${x(z)}%;background:#cfdcf5"></i><i style="width:${c/(hi-lo)*100}%;background:#ffb21a"></i><u style="left:${x(MZ)}%"></u></div><p>ZFW ${n(z)} + center ${n(c)} = <b>${n(sum)} lb</b>. White mark: MZFW 286,600.</p><p style="margin:0">Fuel on board ${n(2*o+2*i+c)} lb, ramp weight ${n(z+2*o+2*i+c)} lb</p>`;
  pic(z,o,i,c)}
 function pic(z,o,i,c){
- const W=$('pic').clientWidth||700,H=Math.max(250,Math.min(400,W*.42)),cx=W/2,S=W*.47,cy=H*.6,r=Math.max(27,W*.058);
+ const W=$('pic').clientWidth||700,narrow=W<560,H=Math.max(narrow?175:250,Math.min(narrow?250:400,W*(narrow?.56:.42))),cx=W/2,S=W*.47,cy=H*.6,r=Math.max(27,W*.058);
  $('pic').setAttribute('viewBox',`0 0 ${W} ${H}`);
  const load=(z+c-198500)/(286600+31041-198500),rel=(o/8165*.6+i/30988*.4),d=H*(.05+.2*Math.max(0,load*1.1-rel*.45+.25));
  const y=t=>cy+r*.45-H*.05*t-d*t*t,th=t=>Math.max(6,H*.085*(1-t*.8));
@@ -173,7 +185,7 @@ function pic(z,o,i,c){
  const T=(X,Y,t,a='middle')=>`<text x="${X}" y="${Y}" text-anchor="${a}" fill="#fff" font-size="13" font-family="B612,Verdana,sans-serif">${t}</text>`;
  g+=T(cx,H-4,'Fuselage, cargo, center fuel');
  g+=`<text x="${cx}" y="${by-4}" text-anchor="middle" fill="#0b2350" font-size="13" font-weight="700" font-family="B612,Verdana,sans-serif">CTR</text>`;
- g+=T(cx+S*.47,y(.47)+62,'Inner')+T(cx+S*.8,y(.8)+50,'Outer')+T(cx-S*.47,y(.47)+62,'Inner')+T(cx-S*.8,y(.8)+50,'Outer')+T(cx+S*.6,Math.max(16,y(.6)-th(.6)-H*.2-10),'Lift')+T(cx-S*.6,Math.max(16,y(.6)-th(.6)-H*.2-10),'Lift');
+ g+=T(cx+S*.47,y(.47)+H*.26,'Inner')+T(cx+S*.8,y(.8)+H*.2,'Outer')+T(cx-S*.47,y(.47)+H*.26,'Inner')+T(cx-S*.8,y(.8)+H*.2,'Outer')+T(cx+S*.6,Math.max(16,y(.6)-th(.6)-H*.2-10),'Lift')+T(cx-S*.6,Math.max(16,y(.6)-th(.6)-H*.2-10),'Lift');
  $('pic').innerHTML=g}
 const ro=new ResizeObserver(()=>draw());ro.observe($('pic'));
 const go=d=>{if(Array.isArray(d?.s))s=d.s;put()};
