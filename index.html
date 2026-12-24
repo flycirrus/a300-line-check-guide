@@ -85,9 +85,10 @@ footer{height:32px}
 .ch>summary h2{color:var(--cht)}
 .ch .b h4{color:var(--cht)}
 .ch .sec>summary::after{color:var(--cht)}
-iframe.embed{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:520px;margin:6px 0 2px}
+.tool-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:12px 16px;min-height:44px;border:1px solid var(--cht,var(--acc));border-radius:10px;background:color-mix(in srgb,var(--chc,var(--acc)) 12%,var(--card));color:var(--cht,var(--acc))}
+.tool-link:hover{background:color-mix(in srgb,var(--chc,var(--acc)) 22%,var(--card))}
 .embed-note{color:var(--mut);font-size:.85rem;margin:4px 0 10px}
-@media print{#bar{display:none!important}#flt{display:none!important}.mk{display:none!important}.ch{border:0}body{background:#fff}.sec[data-mk]{box-shadow:none}.sec[data-mk]>summary h3::before{content:attr(data-mksym) " "}iframe.embed{min-height:0;height:900px}}
+@media print{#bar{display:none!important}#flt{display:none!important}.mk{display:none!important}.ch{border:0}body{background:#fff}.sec[data-mk]{box-shadow:none}.sec[data-mk]>summary h3::before{content:attr(data-mksym) " "}.tool-link{border:0;padding:0}}
 </style>
 </head>
 <body>
@@ -8543,9 +8544,9 @@ iframe.embed{width:100%;border:1px solid var(--line);border-radius:10px;backgrou
 <details class="sec" id="c11-1"><summary><h3>Center tank fuel and MZFW (interactive)</h3></summary><div class="b">
 <p>Wing fuel holds the wing down against the lift; center tank fuel does not. So when the wing tanks are <strong>not</strong> full and there is fuel in the center tank: <strong>ZFW + center fuel &le; 286,600 lb (MZFW)</strong>. Maximum center fuel = 286,600 &minus; ZFW. If both wings are full, this condition does not apply (center fuel is then limited by MTOW and CG).</p>
 <p class="src">Source: OM-B 1.1.13.6.4 S. 1-28 (PDF 78); MZFW S. 1-9 (PDF 59); FCOM LIM-FUEL P 1/4 (PDF 2739/2741)</p>
-<p>Move the sliders to test it &ndash; works on the phone too (zero fuel weight and tank quantities):</p>
-<iframe id="fuelframe" class="embed" src="fuel-wing-bending.html" title="A300 Fuel and Wing Bending &ndash; interactive datacard" loading="lazy"></iframe>
-<p class="embed-note">The card also holds a worked example, the physics, the other tank limits, the imbalance tables and the typical questions. It opens on its own at <code>/fuel-wing-bending.html</code>.</p>
+<p>Open the interactive card and move the sliders (zero fuel weight and tank quantities) to test it &ndash; works well on the phone:</p>
+<p><a class="tool-link" href="fuel-wing-bending.html" target="_blank" rel="noopener">&#9981; Open the fuel &amp; wing-bending card &#8599;</a></p>
+<p class="embed-note">Opens in a new tab. The card also holds a worked example, the physics, the other tank limits, the imbalance tables and the typical questions.</p>
 </div></details>
 <details class="sec" id="c11-2"><summary><h3>Tank limits and imbalance (quick reference)</h3></summary><div class="b">
 <h4 id="c11-s1">Other tank limits</h4>
@@ -8681,12 +8682,6 @@ $('impf').addEventListener('change',function(e){
 });
 
 addEventListener('beforeprint',function(){secs.concat(chs).forEach(function(x){x.open=true})});
-
-/* ---- eingebettete Fuel-Karte: Hoehe automatisch ---- */
-addEventListener('message',function(e){
-  var h=e&&e.data&&e.data.a300fuelHeight;
-  if(typeof h==='number'&&h>0){var f=$('fuelframe');if(f)f.style.height=(h+4)+'px'}
-});
 
 counts();
 })();
